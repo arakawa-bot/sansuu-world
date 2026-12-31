@@ -64,6 +64,8 @@ svg text{font-family:var(--sans);font-weight:800;text-anchor:middle}
 #nub{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px;border-radius:50%;background:var(--cr)}
 #jump{position:absolute;right:calc(40px + env(safe-area-inset-right));bottom:calc(46px + var(--sb));width:124px;height:124px;border-radius:50%;background:var(--mu);box-shadow:0 8px 0 #b67f16;font-size:22px;pointer-events:auto;touch-action:none}
 #jump.on{transform:translateY(5px);box-shadow:0 3px 0 #b67f16}
+#sword{position:absolute;right:calc(184px + env(safe-area-inset-right));bottom:calc(30px + var(--sb));width:112px;height:112px;border-radius:50%;background:var(--ve);color:var(--cr);box-shadow:0 8px 0 #96301c;font-size:24px;pointer-events:auto;touch-action:none}
+#sword.on{transform:translateY(5px);box-shadow:0 3px 0 #96301c}
 .tip{position:absolute;color:var(--cr);font-size:22px;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;transition:opacity .4s}
 #tipL{left:26px;width:190px;text-align:center;bottom:calc(238px + var(--sb))}#tipR{right:12vw;top:46%}
 
@@ -130,7 +132,7 @@ svg text{font-family:var(--sans);font-weight:800;text-anchor:middle}
   <div id="goal"><span id="arw"><svg viewBox="-12 -12 24 24"><path d="M0,-11L9,8L0,3L-9,8Z" fill="#fff8e8"/></svg></span><span id="gt"></span></div>
   <div id="stick"><div id="nub"></div></div>
   <div class="tip" id="tipL">ここで あるく</div><div class="tip" id="tipR">なぞって みまわす</div>
-  <button id="jump">ジャンプ</button>
+  <button id="sword">けん</button><button id="jump">ジャンプ</button>
 </div>
 <div id="fade"><b id="fn"></b></div>
 <div id="tag" hidden><span id="tn"></span><div id="pips"></div></div>
@@ -141,7 +143,7 @@ svg text{font-family:var(--sans);font-weight:800;text-anchor:middle}
   <div class="row2"><button id="flee">もどる</button><button id="atk" class="big">こうげき！</button></div>
 </section>
 <section id="rest" class="side">
-  <h2>ひとやすみ</h2><button class="big" id="resume">つづける</button><button class="line" id="snd"></button><button class="line" id="quit">ひとを かえる</button>
+  <h2>ひとやすみ</h2><button class="big" id="resume">つづける</button><button class="line" id="snd"></button><button class="line" id="mus"></button><button class="line" id="quit">ひとを かえる</button>
 </section>
 <section id="wear" class="side">
   <div class="hd"><h2>きがえ</h2><span><i class="ci"></i><b id="wc"></b></span></div><div id="tabs" class="tabs"></div><div id="goods"></div>

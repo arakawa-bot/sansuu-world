@@ -66,7 +66,7 @@ const SHAPE={
   const lo=a<5?30:4;let top=0;for(let i=0;i<a;i++){const t=(lo+(180-2*lo)*i/(a-1))*Math.PI/180,o=edge(t),L=.62,s=M(cone(a<5?.2:.15,L,10),a%2?MU:INK,Math.cos(t)*(o+L/2-.12),cy+Math.sin(t)*(o+L/2-.12),0);s.rotation.z=t-Math.PI/2;g.add(s);top=Math.max(top,cy+Math.sin(t)*(o+L-.12))}
   return{top:Math.min(top,2.55),f:[b===3?.72:b===4?.86:1,0,cy+(b===3?-.06:.02)],legs:[-.36,.36]}},
  /* わり算：d こに 分けた体。上の玉は あまり */
- div(g,k,D){const [a,d]=nums(k),R=.98,cy=.27+R,u=2*Math.PI/d,[c1,c2]=d%1||a%1?[BL,'#234f94']:d>9?[GR,'#356b42']:a/d>=10?[PU,'#584390']:a%d?['#ef8354','#d96a3c']:d>5?[VE,'#c23f25']:[TE,'#24807a'],n=Math.max(2,Math.round(d));
+ div(g,k,D){const [a,d]=nums(k),R=.98,cy=.27+R,u=2*Math.PI/d,[c1,c2]=d%1||a%1?[BL,'#234f94']:d>9?[GR,'#356b42']:a/d>=10?[PU,'#584390']:a%d?['#ef8354','#d96a3c']:d>5?[VE,'#c23f25']:[[BL,'#234f94'],[TE,'#24807a'],['#c2477f','#a63a6b'],[MUD,'#c98512']][d-2],n=Math.max(2,Math.round(d));
   const U=2*Math.PI/n;for(let i=0;i<n;i++){const t=Math.PI/2+U*i,m=t+U/2,e=i?.05:.26,q=Math.max(1,Math.ceil(26/n)),p=[[0,0]];for(let j=0;j<=q;j++)p.push([R*Math.cos(t+U*j/q),R*Math.sin(t+U*j/q)]);g.add(M(slab(p,D,n>9?.015:.03),i%2&&!(i===n-1&&n%2)?c2:c1,e*Math.cos(m),cy+e*Math.sin(m),0))}
   const r=a%1||d%1?0:a%d;for(let i=0;i<r;i++)g.add(M(sph(.16,14),MU,(i-(r-1)/2)*.36,cy+R+.2+(i%2?.05:0),0));return{top:cy+R+(r?.4:.12),f:[.95,0,cy-.02],legs:[-.4,.4]}}};
 export function monster(k,scale=1,crown,rare=0){

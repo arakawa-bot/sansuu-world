@@ -78,6 +78,9 @@ export function clouds(cz=-60,y0=44,c='#fffdf6'){const CL=[];for(let i=0;i<16;i+
   const cl=inst(sph(1,14),new THREE.MeshBasicMaterial({color:c,fog:false}),CL,false);W.anim.push(t=>{cl.position.x=Math.sin(t*.012)*30})}
 /* のって あそべる台 */
 export const plat=(x,z,w,h,c,round)=>{const y=H(x,z),g=round?cyl(w/2,w/2+.08,h+.3,24):rbox(w,h+.3,w,.12);add(M(g,c,x,y+h/2-.15,z));if(round)add(M(cyl(w/2*.72,w/2*.72,.04,24),CR,x,y+h+.01,z));W.tops.push({x,z,r:w/2,box:!round,y:y+h})};
+/* ふむと 高く とびはねる ばねの台 */
+export const hop=(x,z,v=15,c=VE)=>{const y=H(x,z),g=group(M(cyl(1.3,1.45,.26,28),INK,0,.06,0)),top=group(M(cyl(1.12,1.12,.2,28),c,0,0,0),M(cyl(.62,.62,.05,28),CR,0,.11,0)),cs=[0,1,2].map(i=>{const r=M(new THREE.TorusGeometry(.8,.09,8,24).rotateX(Math.PI/2),CR);g.add(r);return r});g.add(top);g.position.set(x,y,z);add(g);
+  const p={x,z,r:1.1,v,c:[c,CR,MU],t:-9};W.pads.push(p);W.anim.push(t=>{const q=t-p.t,k=q<1.2?1+Math.exp(-q*4)*Math.cos(q*22)*1.1:1+.06*Math.sin(t*2.5+x);cs.forEach((r,i)=>r.position.y=.24+i*.13*k);top.position.y=.32+.3*k})};
 /* 入り口の 門と看板 */
 export const arch=(z,txt,c1,c2,w=3.4,x=0)=>{const g=group();for(const s of [-1,1]){for(let i=0;i<6;i++)g.add(M(cyl(.42,.42,.8,20),i%2?CR:c1,s*w,.65+i*.8,0));g.add(M(cone(.62,1,20),c2,s*w,5.75,0));W.solids.push([x+s*w,z,.55])}
   g.add(M(rbox(w*2+.2,1.35,.4,.1),INK,0,4.95,0));for(const s of [1,-1]){const q=sign([txt],w*2-.5,1.1);q.position.set(0,4.95,s*.22);if(s<0)q.rotation.y=Math.PI;g.add(q)}g.position.set(x,H(x,z),z);still(g)};
