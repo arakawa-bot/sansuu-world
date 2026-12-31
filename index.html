@@ -32,14 +32,25 @@ svg text{font-family:var(--sans);font-weight:800;text-anchor:middle}
 /* だれが あそぶ */
 #who{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(34px + var(--st)) 20px calc(30px + var(--sb))}
 #who h1{font-size:clamp(38px,6.4vw,74px);font-weight:900;letter-spacing:.02em;color:var(--cr);-webkit-text-stroke:14px var(--ink);paint-order:stroke fill}
-#cards{display:flex;gap:26px;width:min(900px,100%);pointer-events:auto}
-.card{flex:1;min-width:0;background:var(--ink);color:var(--cr);border-radius:30px;padding:16px 18px 24px;display:flex;flex-direction:column;gap:14px;align-items:center}
-.card p{font-size:clamp(16px,2vw,21px)}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(980px,100%);pointer-events:auto}
+#cards.n1{grid-template-columns:minmax(0,420px);justify-content:center}#cards.n2,#cards.n4{grid-template-columns:repeat(2,minmax(0,1fr));width:min(760px,100%)}
+.sv{position:relative;min-width:0;--c:#2f9c95;--d:#1b6660}.sv.h1{--c:var(--ve);--d:var(--ved)}
+.go,.new{width:100%;height:124px;border-radius:24px;background:var(--c);box-shadow:0 7px 0 var(--d);color:var(--cr);padding:10px 72px 10px 20px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;text-align:left}
+.go b{font-size:clamp(22px,2.7vw,30px);line-height:1.25;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.go b.l{font-size:clamp(18px,2.2vw,25px)}.go small{font-size:15px;white-space:nowrap}.go .c{display:flex;align-items:center;gap:6px;font-family:var(--num);font-size:18px}.go .ci{width:20px;height:20px}
+.go:active,.new:active{transform:translateY(5px);box-shadow:0 2px 0 var(--d)}
+.ed{position:absolute;right:10px;top:10px;width:56px;height:56px;border-radius:16px;background:var(--ink);color:var(--cr);display:flex;align-items:center;justify-content:center}.ed svg{width:28px;height:28px}
+.new{--c:var(--ink);--d:var(--keyd);padding:10px;align-items:center;font-size:clamp(17px,2vw,21px)}.new b{font-size:40px;line-height:1}
+#cards.form{display:flex;flex-direction:column;gap:10px;width:min(620px,100%);background:var(--ink);color:var(--cr);border-radius:30px;padding:18px 22px 26px}
+.form p,.form label{font-size:clamp(16px,2vw,19px)}
+#nm{width:100%;height:68px;border:0;border-radius:18px;background:var(--cr);color:var(--ink);font:800 30px var(--sans);padding:0 20px;user-select:text;-webkit-user-select:text;touch-action:manipulation;-webkit-appearance:none}#nm::placeholder{color:#6a7192;font-size:22px}
+.hs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hs button{height:60px;border-radius:16px;background:var(--key);font-size:21px;display:flex;align-items:center;justify-content:center;gap:12px}.hs i{width:26px;height:26px;border-radius:50%;background:#2f9c95;border:3px solid var(--cr)}.hs button+button i{background:var(--ve)}.hs button[aria-pressed=true]{background:var(--mu);color:var(--ink)}
+.form .ft{margin-top:6px}.form .ft .line{flex:0 0 26%}.form .ft .del{flex-basis:20%;border-color:var(--key)}.form .ask{color:var(--mu)}
+@media(orientation:landscape){#who.edit{align-items:flex-end;justify-content:center;padding-right:5vw}#who.edit #cards{width:min(520px,48vw)}#who.edit h1{display:none}}
+@media(orientation:portrait){#cards:not(.n1){grid-template-columns:repeat(2,minmax(0,1fr))}}
+#who.edit h1{visibility:hidden}#who.typing{justify-content:flex-start;padding-top:calc(12px + var(--st))}#who.typing h1{display:none}
 .gr{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}
 .gr button{height:60px;border-radius:16px;background:var(--key);font-family:var(--num);font-size:30px}
 .gr button[aria-pressed=true]{background:var(--mu);color:var(--ink)}
-.card .big{width:100%;min-height:72px;font-size:clamp(22px,2.8vw,30px)}
-.card:nth-child(1) .big{--ved:#1b6660;background:#2f9c95}
 
 /* あるく画面 */
 #hud{position:absolute;inset:0;pointer-events:none;transition:opacity .25s}
@@ -64,7 +75,7 @@ svg text{font-family:var(--sans);font-weight:800;text-anchor:middle}
 /* きがえ・ずかん */
 #wear,#dex{gap:14px}
 .hd{display:flex;align-items:center;justify-content:space-between;font-size:26px;min-height:44px}.hd h2{font-size:clamp(21px,2.2vw,26px);white-space:nowrap}.hd span{white-space:nowrap;font-family:var(--num);font-size:28px;display:flex;align-items:center}
-#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#tabs button{height:56px;border-radius:16px;background:var(--key);font-size:clamp(15px,1.6vw,19px)}#tabs button[aria-pressed=true]{background:var(--mu);color:var(--ink)}
+#tabs{grid-template-columns:repeat(4,1fr)}#dt{grid-template-columns:repeat(6,1fr)}.tabs{display:grid;gap:8px}.tabs button{height:56px;border-radius:16px;background:var(--key);font-size:clamp(15px,1.6vw,19px)}.tabs button:disabled{opacity:.45}#dt button{height:48px;font-size:clamp(14px,1.45vw,18px)}.tabs button[aria-pressed=true]{background:var(--mu);color:var(--ink)}
 #goods,#dl{flex:1;min-height:0;display:grid;gap:10px}#goods{grid-template:repeat(3,minmax(0,1fr))/repeat(2,minmax(0,1fr))}
 .it{background:var(--cr);color:var(--ink);border-radius:18px;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:6px 4px 9px;overflow:hidden;border:5px solid var(--cr)}
 .it img,.it .no{flex:1;min-height:0;max-width:100%;object-fit:contain}.it .no{display:flex;align-items:center}.it .no::before{content:"";width:46px;height:8px;border-radius:4px;background:#c4c9dd}
@@ -73,7 +84,9 @@ svg text{font-family:var(--sans);font-weight:800;text-anchor:middle}
 #dl{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}#dl .it{padding:2px}#dl .wide{grid-column:1/-1}
 #di{min-height:92px;display:flex;flex-direction:column;justify-content:center;gap:4px;font-size:17px}#di b{font-size:24px}#di .fr{font-size:.8em;font-family:var(--num)}
 #dex .ft .line{flex:1}
-@media(orientation:portrait){#goods{grid-template:repeat(2,minmax(0,1fr))/repeat(3,minmax(0,1fr))}#dl{grid-template:repeat(3,minmax(0,1fr))/none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}#dl .wide{grid-column:auto;grid-row:1/-1}.it b{font-size:18px}#di{min-height:84px}#tabs button{font-size:20px}}
+@media(orientation:portrait){#goods{grid-template:repeat(2,minmax(0,1fr))/repeat(3,minmax(0,1fr))}#dl{grid-template:repeat(3,minmax(0,1fr))/none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}#dl .wide{grid-column:auto;grid-row:1/-1}.it b{font-size:18px}#di{min-height:84px}#tabs button,#dt button{font-size:20px}}
+
+#fade{position:absolute;inset:0;background:#fff8e8;opacity:0;pointer-events:none;display:flex;align-items:center;justify-content:center;z-index:5;font-size:clamp(34px,5vw,60px);font-weight:900}
 
 /* たたかい */
 #tag{position:absolute;left:0;top:0;text-align:center;pointer-events:none;font-size:27px;color:var(--cr);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;white-space:nowrap}
@@ -119,6 +132,7 @@ svg text{font-family:var(--sans);font-weight:800;text-anchor:middle}
   <div class="tip" id="tipL">ここで あるく</div><div class="tip" id="tipR">なぞって みまわす</div>
   <button id="jump">ジャンプ</button>
 </div>
+<div id="fade"><b id="fn"></b></div>
 <div id="tag" hidden><span id="tn"></span><div id="pips"></div></div>
 <div id="bub" hidden></div><div id="pop"></div><div id="plus"><i class="ci"></i><b></b></div>
 <section id="fight" class="side">
@@ -130,11 +144,11 @@ svg text{font-family:var(--sans);font-weight:800;text-anchor:middle}
   <h2>ひとやすみ</h2><button class="big" id="resume">つづける</button><button class="line" id="snd"></button><button class="line" id="quit">ひとを かえる</button>
 </section>
 <section id="wear" class="side">
-  <div class="hd"><h2>きがえ</h2><span><i class="ci"></i><b id="wc"></b></span></div><div id="tabs"></div><div id="goods"></div>
+  <div class="hd"><h2>きがえ</h2><span><i class="ci"></i><b id="wc"></b></span></div><div id="tabs" class="tabs"></div><div id="goods"></div>
   <div class="ft"><button class="line" id="wearx">とじる</button><button class="big" id="buy"></button></div>
 </section>
 <section id="dex" class="side">
-  <div class="hd"><h2>モンスターずかん</h2><span id="dn"></span></div><div id="dl"></div><div id="di"></div>
+  <div class="hd"><h2>モンスターずかん</h2><span id="dn"></span></div><div id="dt" class="tabs"></div><div id="dl"></div><div id="di"></div>
   <div class="ft"><button class="line" id="dexx">とじる</button></div>
 </section>
 <section id="who"><h1>さんすうワールド</h1><div id="cards"></div></section>
@@ -142,10 +156,10 @@ svg text{font-family:var(--sans);font-weight:800;text-anchor:middle}
 <script>
 /* ネットなしでも遊べるように保存する（https のとき。Mac の 8800・8801 では使わず、直した版がすぐ出る） */
 if('serviceWorker' in navigator&&isSecureContext&&location.port!=='8800'){
-  const sw=navigator.serviceWorker;let reg,mine=false;
+  const sw=navigator.serviceWorker;let reg,mine=false;const idle=()=>!document.querySelector('#who[hidden],#who.edit'); // なまえを 入れている間も 入れ替えない
   // 新しい版への入れ替えは「だれが あそぶ」の画面で、開いたとき・はなれたときだけ
-  const swap=()=>{if(reg&&reg.waiting&&!document.getElementById('who').hidden){mine=true;reg.waiting.postMessage('swap')}};
-  sw.addEventListener('controllerchange',()=>{if(mine&&!document.getElementById('who').hidden)location.reload()});
+  const swap=()=>{if(reg&&reg.waiting&&idle()){mine=true;reg.waiting.postMessage('swap')}};
+  sw.addEventListener('controllerchange',()=>{if(mine&&idle())location.reload()});
   sw.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r;swap()}).catch(()=>{});
   document.addEventListener('visibilitychange',()=>{swap();if(!document.hidden&&reg)reg.update().catch(()=>{})});
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
