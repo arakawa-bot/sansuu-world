@@ -1,19 +1,20 @@
 // ネットなしでも遊べるように、ゲーム全体を端末に保存する。
 // VER と FILES は offline.py が書く（手で直さない）。app/ を変えたら python3 offline.py を動かす
-const VER='bc6cc525';
+const VER='395123db';
 const FILES={
  "action.js": "A6BcFqYcfAChGr/EzqBxTsnVWIdrTi9lmebEaTat9xY=",
- "actors.js": "MS49MUATaVjljZUGV0HAkDhTCP20u2wxAx59uWDWzYw=",
- "game.js": "otetDuzeFxcpUjZekEQQxeiTDGU/fiOd0Nv4GmkiG1A=",
+ "actors.js": "0Vv/Hzpdhqo2u6df0fBbOQBQ7hY+zJktayurCyvbs+o=",
+ "game.js": "sTCraBKu2e4qwGNfKiBjmt1yW2FVOAiv8zLcFLrTu8Y=",
  "goods.js": "zovk3YVB0WEVxj+K6BQEU2p1rzccn7NOBHi6UQ3c6L8=",
  "icon-180.png": "aE3lDQkDCF9ObztNdbaOQdzpFzjghn1+1n0xqgeYP5w=",
  "icon-192.png": "Ew6Z9+Fr/jUwEO2+1eH6fnhQ1yUg98pUN3lIwpacksU=",
  "icon-512.png": "9vJDxCYySu1AXYa4iN+rm9cu3A0aLeZcUEHChArLyrA=",
- "./": "5LfVKEnhkofgxeXI6erOpcHktteDBrT8LRwl+JWjv3c=",
+ "./": "A+QKSq/Na4duHxIC79APTMDsn8hK7jWNJF/ODt3QyIA=",
  "manifest.json": "K+0Of+e3dXyOrJjg6HRQr837F/U5VvgmSpiEOtCial4=",
  "math.js": "9qH8J4270J+3JAwx2GAPpics1AIJ5+VcREbjWRwoLh0=",
  "music.js": "TpeJUA8JPN3QbdTlpwAfWdOWgnZYFhj2f2GKhmYylyg=",
- "place-add.js": "sbLoVk1AtuoDNvFxiDzwBPO3N7yOueJ0Vyew9pyQ7WQ=",
+ "nakama.js": "+naFhpJcENd9eocdjNzVfG/RGGlKKmI9uta9nU8jH+o=",
+ "place-add.js": "gby4tIcEmaGYF7mKx3XoIiNikk7awF+a9CEhVapFoZ4=",
  "place-div.js": "VK6TGzizr77mti4yRlvGspVpkYvd4n3ZetWU9liX680=",
  "place-fra.js": "/uk5A6C55QOtfcZhLFTHy25ut+0BRlPyl++UmcJvEMg=",
  "place-mix.js": "If9TxVjMJ9xp7zbOLFH8Aju7NCO61cRZx7QxVyjXpes=",
@@ -21,6 +22,7 @@ const FILES={
  "place-sub.js": "8Ijh5v67NIs10uZrmAebXAVuDXt04oOwNos67c4D4js=",
  "places.js": "p4b1/6N/oxqCeJ/O0H2p6461FRJsTPLb802b5enfPFo=",
  "quiz.js": "F2EI8AzC/qITIzWEu4sFoyaEtEXKIRfOZIgTD/EqpfM=",
+ "te.js": "SfKxl9r9Fkypip1EOimirBw+ZH0/65G/AJgUrjYA3t0=",
  "world.js": "jqJYTQ6Hci2sOa8dhxsiNwK0nzDaQ/BJP9NWTuSRPXU=",
  "lib/three.core.js": "0bOZCIQjhncbp06jJK8eDpd4+cNmepX7LkvvBwOFGac=",
  "lib/three.module.js": "OShdOdNcwiANb3AqTs3XIonukF/cR+/ugjs7JUIh4l0="

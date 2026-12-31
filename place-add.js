@@ -86,6 +86,12 @@ function build(){
   const doors=new THREE.Group();for(const s of [-1,1]){doors.add(M(rbox(3.35,5.2,.7,.1),s<0?BL:'#234f94',s*1.68,2.6,0))}
   doors.add(M(rbox(.62,2.4,.2,.08),MU,0,3,.4),M(rbox(2.4,.62,.2,.08),MU,0,3,.42));for(const [x,y] of [[-2.5,1],[2.5,1],[-2.5,4.4],[2.5,4.4]])doors.add(M(sph(.2,12),CR,x,y,.35));
   gate.add(doors);gate.position.set(0,.25,gz);add(gate);W.doors=doors;W.gz=gz;
+  // 8の とびら（より道）：8の なかまが いると ひらく 石の小屋。中に たからばこ
+  {const x=15.4,z=-40,y=H(x,z),hg=new THREE.Group(),RK='#a79fb8',RD='#8f86a6';hg.add(M(rbox(3.4,3.1,.7,.12),RK,1.5,1.45,-1.95),M(rbox(3.4,3.1,.7,.12),RK,1.5,1.45,1.95),M(rbox(.7,3.1,4.4,.12),RD,3.1,1.45,0),M(rbox(4.1,.6,5,.14),RD,1.45,3.2,0),M(cone(.9,1.2,8),GR,1.45,4.05,0));
+   const door=new THREE.Group();door.add(M(rbox(.5,2.9,3.2,.08),INK,.1,1.4,0));const oc=M(cyl(1.12,1.12,.14,8).rotateZ(Math.PI/2).rotateX(Math.PI/8),CR,-.18,1.5,0),ob=M(cyl(.95,.95,.16,8).rotateZ(Math.PI/2).rotateX(Math.PI/8),GR,-.21,1.5,0),e8=sign(['8'],1.15,1.15,GR);e8.position.set(-.31,1.5,0);e8.rotation.y=-Math.PI/2;door.add(oc,ob,e8);
+   const chest=new THREE.Group();chest.add(M(rbox(.8,.55,1.2,.08),'#b87b46',0,.3,0),M(cyl(.4,.4,1.2,20).rotateX(Math.PI/2),'#c98d55',0,.56,0),M(rbox(.12,.36,.3,.04),MU,-.42,.5,0));chest.position.set(2,0,0);
+   hg.add(door,chest);hg.position.set(x,y,z);add(hg);const w=(x0,x1,z0,z1)=>({x0:x+x0,x1:x+x1,z0:z+z0,z1:z+z1,y:y+3.4});
+   W.hut={g:hg,roof:{x0:x-.6,x1:x+3.5,z0:z-2.5,z1:z+2.5,b:y+2.9,y:y+3.9},x:x-1.3,z,cx:x+1.6,cz:z,door,chest,shut:[w(-.2,3.4,-2.3,2.3)],open:[w(-.2,3.4,-2.3,-1.6),w(-.2,3.4,1.6,2.3),w(2.7,3.4,-2.3,2.3)]}}
   flag(0,-133);portal('sub','ひきざんの たに',BL,-5.5,-135.5,.5);
   // 広場から ほかの場所へ行く わっか
   [['sub',BL,-14.5,6.5],['mul','#4b9da4',-9,13],['div',MUD,0,15.8],['fra',PU,9,13],['mix','#b9654c',14.5,6.5]].forEach(([k,c,x,z])=>portal(k,PL[k].n,c,x,z,Math.atan2(-x,-z)));

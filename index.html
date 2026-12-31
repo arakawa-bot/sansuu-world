@@ -120,6 +120,33 @@ svg text{font-family:var(--sans);font-weight:800;text-anchor:middle}
  .side{left:0;top:auto;width:100%;height:var(--ph);--u:min(76vw,46vh);transform:translateY(105%);padding-top:14px}
  #q{font-size:calc(var(--u)*.135)}
 }
+/* もりの たたかい：指で きる・くっつける */
+#te{position:absolute;inset:0;touch-action:none;color:var(--cr)}
+#te #tb,#te #tl,#te #tt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#tq{position:absolute;left:50%;top:calc(100px + var(--st));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--cr);color:var(--ink);border-radius:26px;padding:12px 30px;font-size:clamp(25px,3.3vw,38px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.1em .5em;pointer-events:none;white-space:nowrap;line-height:1.35}
+#tq b{color:var(--ve);font-size:1.18em}#tq .bx{display:inline-block;width:1.25em;height:1.1em;border:.1em solid var(--ink);border-radius:.2em;vertical-align:-.2em}
+#te .fr{font-family:var(--num);font-size:.78em}
+#tm{position:absolute;left:0;right:0;bottom:calc(34px + var(--sb));margin:0 auto;width:calc(100vw - 460px);min-height:72px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(21px,2.6vw,30px);color:var(--mu);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;pointer-events:none;line-height:1.3}
+#tc{position:absolute;left:0;right:0;bottom:calc(120px + var(--sb));display:flex;flex-wrap:wrap;gap:14px;justify-content:center;pointer-events:none}
+#tc .chip{pointer-events:auto;width:min(124px,calc((100vw - 120px)/6));height:88px;border-radius:20px;background:var(--cr);color:var(--ink);font-family:var(--num);font-size:36px;box-shadow:0 7px 0 #cbbf9f;display:flex;align-items:center;justify-content:center}#tc .chip:active{transform:translateY(5px);box-shadow:0 2px 0 #cbbf9f}#tc .chip:disabled{opacity:.3}
+#tm:empty{visibility:hidden}#tm .fr{margin:0 .15em}
+.tl{position:absolute;left:0;top:0;font-family:var(--num);font-size:38px;line-height:1.1;white-space:nowrap;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill}.tl .fr{font-size:.7em!important}
+.sd{font-size:32px}
+#tl i{position:absolute;width:0;border-left:6px dashed var(--mu);margin-left:-3px}
+#tt{stroke:var(--cr);stroke-linecap:round}
+#tg{position:absolute;left:-3px;top:0;width:6px;border-radius:3px;background:var(--cr);pointer-events:none}
+#tf{position:absolute;left:-12px;top:-6px;width:74px;height:86px;pointer-events:none;transition:opacity .2s;z-index:2}
+#te .tb{position:absolute;bottom:calc(34px + var(--sb));height:76px;width:176px;border-radius:22px;font-size:24px;background:var(--key);color:var(--cr);box-shadow:0 7px 0 var(--keyd)}#te .tb:active{transform:translateY(5px);box-shadow:0 2px 0 var(--keyd)}
+#tback{left:24px}#thint{right:24px}@keyframes nudge{0%,70%,100%{transform:none}78%{transform:rotate(-4deg)}86%{transform:rotate(4deg)}94%{transform:rotate(-2deg)}}#thint.nudge{animation:nudge 1.8s infinite}@media(prefers-reduced-motion:reduce){#thint.nudge{animation:none}}
+@media(orientation:portrait){#tc{bottom:calc(214px + var(--sb));padding:0 60px}#tc .chip{width:200px}#tm{bottom:calc(128px + var(--sb));width:calc(100vw - 40px);font-size:28px}}
+
+/* なかま */
+#pal{gap:14px}#palg{flex:1;min-height:0;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:10px}
+#palg button{touch-action:none;position:relative}#palg .hold{opacity:.35}#palg .over{border-color:var(--ve)}#palg .it.nil{background:none;border:4px dashed var(--key)}
+#palt{min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(17px,1.9vw,22px);line-height:1.4}#palt.eq{font-family:var(--num);font-size:40px;color:var(--mu)}
+#pal .ft .line{flex:1}#ghost{position:absolute;left:0;top:0;width:120px;height:120px;margin:-70px 0 0 -60px;pointer-events:none;z-index:9;object-fit:contain;filter:drop-shadow(0 8px 0 rgba(0,0,0,.25))}
+#hud #palb{top:calc(96px + var(--st));left:22px;width:auto;padding:0 18px}
+@media(orientation:portrait){#hud #palb{left:242px}#palg{grid-template:repeat(2,minmax(0,1fr))/repeat(5,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.side,#hud{transition:none}}
 #fps{position:absolute;right:8px;top:4px;font:12px monospace;color:#000}
 </style>
@@ -127,7 +154,7 @@ svg text{font-family:var(--sans);font-weight:800;text-anchor:middle}
 <body>
 <canvas id="c"></canvas>
 <div id="hud" class="off">
-  <button id="pause" aria-label="ひとやすみ"><i></i><i></i></button><button id="wearb" class="hb">きがえ</button><button id="dexb" class="hb">ずかん</button>
+  <button id="pause" aria-label="ひとやすみ"><i></i><i></i></button><button id="wearb" class="hb">きがえ</button><button id="dexb" class="hb">ずかん</button><button id="palb" class="hb">なかま</button>
   <div id="coins" aria-label="コイン"><i class="ci"></i><span id="cn">0</span></div>
   <div id="goal"><span id="arw"><svg viewBox="-12 -12 24 24"><path d="M0,-11L9,8L0,3L-9,8Z" fill="#fff8e8"/></svg></span><span id="gt"></span></div>
   <div id="stick"><div id="nub"></div></div>
@@ -141,6 +168,15 @@ svg text{font-family:var(--sans);font-weight:800;text-anchor:middle}
   <div id="q"><span id="qt" aria-live="polite"></span></div>
   <div id="keys"></div>
   <div class="row2"><button id="flee">もどる</button><button id="atk" class="big">こうげき！</button></div>
+</section>
+<section id="te" hidden>
+  <div id="tl"></div><div id="tb"></div><div id="tq" aria-live="polite"></div><div id="tm"></div><div id="tc"></div><svg id="tt"></svg><div id="tg" hidden></div>
+  <svg id="tf" hidden viewBox="0 0 74 86"><path d="M10,8a9,9 0 0 1 18,0V38l26,6a11,11 0 0 1 9,11l-2,20a10,10 0 0 1 -10,9H28a12,12 0 0 1 -10,-5L3,58a7,7 0 0 1 7,-10Z" fill="#fff8e8" stroke="#1d2440" stroke-width="5" stroke-linejoin="round"/></svg>
+  <button id="tback" class="tb">もどる</button><button id="thint" class="tb">ヒント</button>
+</section>
+<section id="pal" class="side">
+  <div class="hd"><h2>なかま</h2><span id="paln"></span></div><div id="palg"></div><div id="palt"></div>
+  <div class="ft"><button class="line" id="palx">とじる</button></div>
 </section>
 <section id="rest" class="side">
   <h2>ひとやすみ</h2><button class="big" id="resume">つづける</button><button class="line" id="snd"></button><button class="line" id="mus"></button><button class="line" id="quit">ひとを かえる</button>

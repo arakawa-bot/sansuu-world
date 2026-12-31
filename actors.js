@@ -44,7 +44,7 @@ const RARE=[0,1,2].map(t=>t&&[0,1].map(tx=>{const m=new THREE.MeshLambertMateria
 const eye=(r,x,y,z)=>{const g=G(M(sph(r,18),CR,0,0,0,false),M(sph(r*.55,14),INK,-r*.12,-r*.06,r*.62,false),M(sph(r*.17,8),CR,-r*.3,r*.2,r*1.07,false));g.children[0].scale.z=.6;g.position.set(x,y,z);return g};
 function face(k,y,z){const g=G();const e=fuse('eye',()=>G(eye(.21*k,-.27*k,0,0),eye(.21*k,.27*k,0,0)));const m=M(new THREE.TorusGeometry(.2*k,.045*k,8,18,Math.PI),INK,0,-.27*k,.04,false);m.rotation.z=Math.PI;g.add(e,m);g.position.set(0,y,z);g.userData.e=e;return g}
 const crownG=(x,y)=>{const cr=G(M(cyl(.44,.4,.2,6,1),MU,0,0,0));for(let i=0;i<6;i++){const a=i*Math.PI/3;cr.add(M(cone(.13,.36,8),MU,Math.sin(a)*.36,.24,Math.cos(a)*.36),M(sph(.06,8),VE,Math.sin(a)*.36,.45,Math.cos(a)*.36))}cr.position.set(x,y+.12,0);return cr};
-const slab=(pts,d,r=.05)=>{const s=new THREE.Shape(pts.map(([x,y])=>new THREE.Vector2(x,y))),g=new THREE.ExtrudeGeometry(s,{depth:d-2*r,bevelEnabled:true,bevelSize:r,bevelOffset:-r,bevelThickness:r,bevelSegments:2,curveSegments:6});g.translate(0,0,-(d-2*r)/2);return g};
+export const slab=(pts,d,r=.05)=>{const s=new THREE.Shape(pts.map(([x,y])=>new THREE.Vector2(x,y))),g=new THREE.ExtrudeGeometry(s,{depth:d-2*r,bevelEnabled:true,bevelSize:r,bevelOffset:-r,bevelThickness:r,bevelSegments:2,curveSegments:6});g.translate(0,0,-(d-2*r)/2);return g};
 const DAN={2:VE,3:TE,4:BL,5:'#ef8354',6:PU,7:'#3a8fb7',8:GR,9:'#c2477f'};
 /* 計算ごとの形。g に部品を入れて、{top=高さ, cx=かんむりの横, f=[顔の大きさ,横,高さ], legs=[左足,右足]} を返す */
 const SHAPE={
