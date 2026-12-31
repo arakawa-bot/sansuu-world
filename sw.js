@@ -1,6 +1,6 @@
 // ネットなしでも遊べるように、ゲーム全体を端末に保存する。
 // VER と FILES は offline.py が書く（手で直さない）。app/ を変えたら python3 offline.py を動かす
-const VER='395123db';
+const VER='2da359c7';
 const FILES={
  "action.js": "A6BcFqYcfAChGr/EzqBxTsnVWIdrTi9lmebEaTat9xY=",
  "actors.js": "0Vv/Hzpdhqo2u6df0fBbOQBQ7hY+zJktayurCyvbs+o=",
@@ -15,7 +15,7 @@ const FILES={
  "music.js": "TpeJUA8JPN3QbdTlpwAfWdOWgnZYFhj2f2GKhmYylyg=",
  "nakama.js": "+naFhpJcENd9eocdjNzVfG/RGGlKKmI9uta9nU8jH+o=",
  "place-add.js": "gby4tIcEmaGYF7mKx3XoIiNikk7awF+a9CEhVapFoZ4=",
- "place-div.js": "VK6TGzizr77mti4yRlvGspVpkYvd4n3ZetWU9liX680=",
+ "place-div.js": "4wr6mAELRxaaka2KWsbbGWpcRuVhSIEoMa3Mb48Qcl8=",
  "place-fra.js": "/uk5A6C55QOtfcZhLFTHy25ut+0BRlPyl++UmcJvEMg=",
  "place-mix.js": "If9TxVjMJ9xp7zbOLFH8Aju7NCO61cRZx7QxVyjXpes=",
  "place-mul.js": "rddJnFUfuBbPwu/uooScpWZMnlM4p19baC86whLy4g4=",

@@ -11,7 +11,7 @@ function H(x,z){const n=noise(x*2.3,z*2),d=off(x,z)+(n-.5)*2.4;let v=lerp(base(z
   v=lerp(-2.8,v,ss(3.2,8.2,Math.abs(z-GZ)));              // 関門1の みぞ
   return lerp(BED,v,ss(14.5,23,Math.hypot(x,z-LZ)))}      // 関門2の いずみの底
 let leaves=[],halves=[],say,geyser0;
-const SPOT=Array.from({length:12},(_,i)=>[(i%3-1)*2.2,GZ+3.45-Math.floor(i/3)*2.3]); // 橋になったときの場所（よこ3れつ・たて4まい）
+const SPOT=Array.from({length:12},(_,i)=>[(i%3-1)*2.2,GZ+4.2-Math.floor(i/3)*2.8]); // 橋になったときの場所（よこ3れつ・たて4まい）
 const HEAP=Array.from({length:12},(_,i)=>[8.6+Math.floor(i/3)*2.45+(i%2)*.4,GZ+(i%3-1)*2.35+(i%4)*.18]);
 const leafG=(r,c,d)=>{const g=group(M(new THREE.CylinderGeometry(r,r*.94,.2,30,1,false,.22,2*PI-.44),c,0,-.1,0),M(new THREE.CylinderGeometry(r*.8,r*.8,.03,30,1,false,.22,2*PI-.44),d,0,.012,0),M(cyl(r*.17,r*.17,.04,16),CR,0,.03,0));return g};
 const lotus=(x,y,z,s,c1,c2)=>{const g=group();for(const [n,r,t,h,c] of [[8,.62,.95,1,c1],[6,.34,.5,1.05,c2]])for(let i=0;i<n;i++){const a=i/n*2*PI+(n===6?.3:0),q=M(cone(.26,h,6),c,Math.sin(a)*r,h*.36,Math.cos(a)*r);q.rotation.order='YXZ';q.rotation.y=a;q.rotation.x=t;q.scale.z=.45;g.add(q)}g.add(M(sph(.24,12),MU,0,.36,0));g.position.set(x,y,z);g.scale.setScalar(s);return g};
@@ -82,7 +82,7 @@ export default {id:'div',LV,H,build,sky:['#2f9fc4','#a2e2e4','#fbf3d8'],fog:'#dc
  HOME:[[-4,-3],[-13,-6],[-7,-17],[3,-24],[14,-26],[8,-37],[-5,-44],[4,-50], [-7,-73],[7,-74],[-12,-81],[12,-83],[-5,-89],[11,-88], [0,-94]],
  path:R,mid:[0,GZ],goal:[0,-155],text:['いずみの モンスター','おくの モンスター','いずみを わたりきった！','いずみの どこかに いるよ','みずの あいだを とおろう'],
  start:o=>o[1]?[0,-98,0]:o[0]?[0,-69,0]:[0,27,0],
- over:(x,z,o)=>o[0]&&Math.abs(x)<3.3&&Math.abs(z-GZ)<4.9?Math.max(LEAF,H(x,z)):null,
+ over:(x,z,o)=>o[0]&&Math.abs(x)<3.3&&Math.abs(z-GZ)<8.4?Math.max(LEAF,H(x,z)):null,
  block:(x,z,o)=>!o[0]&&z<GZ+2||(!o[1]?z<-101:Math.abs(x)>GAP-.5&&Math.hypot(x,z-LZ)<22),
  apply(o){leaves.forEach(l=>put(l,o[0]));say(o[0]?'12÷3=4':'12÷3=？');part(o[1]?1:0);geyser0.visible=false;W.wait.visible=!o[1]},
  scene:[c=>{c.view([7,9.5,GZ+15],[2.6,-.4,GZ]);
