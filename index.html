@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="さんすうワールド">
+<meta name="theme-color" content="#1d2440">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<title>さんすうワールド</title>
+<style>
+:root{--ink:#1d2440;--cr:#fff8e8;--mu:#f2b134;--ve:#e2502f;--ved:#a93317;--key:#46507a;--keyd:#0f1530;
+ --num:Futura,"Jost","Avenir Next",sans-serif;--sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+ --st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom);--pw:min(36vw,470px);--ph:58vh}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;background:#bfe3ea;color:var(--ink);font-family:var(--sans);font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;touch-action:manipulation;cursor:pointer}
+:focus-visible{outline:4px solid var(--mu);outline-offset:3px}
+[hidden]{display:none!important}
+canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+svg{display:block;overflow:visible}
+svg text{font-family:var(--sans);font-weight:800;text-anchor:middle}
+.big{background:var(--ve);color:var(--cr);border-radius:22px;box-shadow:0 8px 0 var(--ved);font-size:30px;font-weight:800;min-height:80px;padding:0 30px}
+.big:active,.k:active,.k.on{transform:translateY(5px);box-shadow:0 2px 0 var(--sh,var(--ved))}
+
+/* だれが あそぶ */
+#who{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(34px + var(--st)) 20px calc(30px + var(--sb))}
+#who h1{font-size:clamp(38px,6.4vw,74px);font-weight:900;letter-spacing:.02em;color:var(--cr);-webkit-text-stroke:14px var(--ink);paint-order:stroke fill}
+#cards{display:flex;gap:26px;width:min(900px,100%);pointer-events:auto}
+.card{flex:1;min-width:0;background:var(--ink);color:var(--cr);border-radius:30px;padding:16px 18px 24px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.card p{font-size:clamp(16px,2vw,21px)}
+.gr{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}
+.gr button{height:60px;border-radius:16px;background:var(--key);font-family:var(--num);font-size:30px}
+.gr button[aria-pressed=true]{background:var(--mu);color:var(--ink)}
+.card .big{width:100%;min-height:72px;font-size:clamp(22px,2.8vw,30px)}
+.card:nth-child(1) .big{--ved:#1b6660;background:#2f9c95}
+
+/* あるく画面 */
+#hud{position:absolute;inset:0;pointer-events:none;transition:opacity .25s}
+#hud.off{opacity:0}#hud.off *{pointer-events:none!important}
+#pause{position:absolute;left:22px;top:calc(20px + var(--st));width:64px;height:64px;border-radius:18px;background:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:auto}
+#pause i{width:8px;height:28px;border-radius:2px;background:var(--cr)}
+#goal{position:absolute;left:50%;top:calc(20px + var(--st));transform:translateX(-50%);height:64px;border-radius:32px;background:var(--cr);display:flex;align-items:center;gap:14px;padding:0 28px 0 12px;font-size:clamp(17px,2.2vw,24px);white-space:nowrap}
+#arw{width:44px;height:44px;border-radius:50%;background:var(--ve);display:flex;align-items:center;justify-content:center}
+#arw svg{width:24px;height:24px}
+#stick{position:absolute;width:168px;height:168px;border-radius:50%;background:rgba(29,36,64,.3);border:5px solid rgba(255,248,232,.85);transform:translate(-50%,-50%)}
+#nub{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px;border-radius:50%;background:var(--cr)}
+#jump{position:absolute;right:calc(40px + env(safe-area-inset-right));bottom:calc(46px + var(--sb));width:124px;height:124px;border-radius:50%;background:var(--mu);box-shadow:0 8px 0 #b67f16;font-size:22px;pointer-events:auto;touch-action:none}
+#jump.on{transform:translateY(5px);box-shadow:0 3px 0 #b67f16}
+.tip{position:absolute;color:var(--cr);font-size:22px;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;transition:opacity .4s}
+#tipL{left:26px;width:190px;text-align:center;bottom:calc(238px + var(--sb))}#tipR{right:12vw;top:46%}
+
+#pause+.hb{left:98px}.hb{position:absolute;top:calc(20px + var(--st));left:206px;height:64px;width:98px;border-radius:18px;background:var(--ink);color:var(--cr);font-size:21px;pointer-events:auto}
+#coins{position:absolute;right:22px;top:calc(20px + var(--st));height:64px;border-radius:32px;background:var(--ink);color:var(--cr);display:flex;align-items:center;gap:10px;padding:0 22px 0 14px;font-family:var(--num);font-size:28px}
+.ci{display:inline-block;width:1.15em;height:1.15em;border-radius:50%;background:var(--mu);border:.17em solid #e39a1c;vertical-align:-.2em;margin-right:.25em;flex:none}#coins .ci{margin:0}
+@media(orientation:portrait){#hud .hb{top:calc(96px + var(--st));left:22px}#hud #pause+.hb{left:22px}#hud #dexb{left:132px}}
+
+/* きがえ・ずかん */
+#wear,#dex{gap:14px}
+.hd{display:flex;align-items:center;justify-content:space-between;font-size:26px;min-height:44px}.hd h2{font-size:clamp(21px,2.2vw,26px);white-space:nowrap}.hd span{white-space:nowrap;font-family:var(--num);font-size:28px;display:flex;align-items:center}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#tabs button{height:56px;border-radius:16px;background:var(--key);font-size:clamp(15px,1.6vw,19px)}#tabs button[aria-pressed=true]{background:var(--mu);color:var(--ink)}
+#goods,#dl{flex:1;min-height:0;display:grid;gap:10px}#goods{grid-template:repeat(3,minmax(0,1fr))/repeat(2,minmax(0,1fr))}
+.it{background:var(--cr);color:var(--ink);border-radius:18px;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:6px 4px 9px;overflow:hidden;border:5px solid var(--cr)}
+.it img,.it .no{flex:1;min-height:0;max-width:100%;object-fit:contain}.it .no{display:flex;align-items:center}.it .no::before{content:"";width:46px;height:8px;border-radius:4px;background:#c4c9dd}
+.it b{font-size:clamp(14px,1.5vw,17px);line-height:1.3;white-space:nowrap}.it small{font-size:15px;line-height:1.35;color:var(--key)}.it.sel{border-color:var(--ve)}.it.on{border-color:var(--mu)}
+.ft{display:flex;gap:10px;min-height:72px}.ft .line{flex:0 0 34%;font-size:21px}.ft .big{flex:1;min-height:0;font-size:clamp(19px,2vw,24px);padding:0 8px}.big.few{background:var(--key);--ved:var(--keyd)}
+#dl{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}#dl .it{padding:2px}#dl .wide{grid-column:1/-1}
+#di{min-height:92px;display:flex;flex-direction:column;justify-content:center;gap:4px;font-size:17px}#di b{font-size:24px}#di .fr{font-size:.8em;font-family:var(--num)}
+#dex .ft .line{flex:1}
+@media(orientation:portrait){#goods{grid-template:repeat(2,minmax(0,1fr))/repeat(3,minmax(0,1fr))}#dl{grid-template:repeat(3,minmax(0,1fr))/none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}#dl .wide{grid-column:auto;grid-row:1/-1}.it b{font-size:18px}#di{min-height:84px}#tabs button{font-size:20px}}
+
+/* たたかい */
+#tag{position:absolute;left:0;top:0;text-align:center;pointer-events:none;font-size:27px;color:var(--cr);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;white-space:nowrap}
+#pips{display:flex;gap:8px;justify-content:center;margin-top:7px}#pips i{width:22px;height:22px;border-radius:50%;border:4px solid var(--ink);background:var(--ink)}#pips i.y{background:var(--ve)}
+#pop{position:absolute;left:0;top:0;pointer-events:none;font-size:46px;font-weight:900;color:var(--mu);-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;white-space:pre;line-height:1.35;text-align:center;opacity:0}
+#plus{position:absolute;left:0;top:0;pointer-events:none;opacity:0;font-family:var(--num);font-size:36px;color:var(--cr);display:flex;align-items:center;gap:6px}#plus b{-webkit-text-stroke:9px var(--ink);paint-order:stroke fill}
+#bub{position:absolute;pointer-events:none}#bub svg{width:100%;height:100%}
+.side{position:absolute;right:0;top:0;bottom:0;width:var(--pw);--u:min(var(--pw),48vh);background:var(--ink);color:var(--cr);padding:calc(18px + var(--st)) max(22px,env(safe-area-inset-right)) calc(26px + var(--sb)) 22px;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .32s cubic-bezier(.2,.8,.3,1);visibility:hidden}
+.side.in{transform:none;visibility:visible}
+#q{flex:2;display:flex;align-items:center;justify-content:center;min-height:0;font-family:var(--num);font-size:calc(var(--u)*.175);white-space:nowrap;overflow:hidden}
+#qt,#qt>span{display:flex;align-items:center;gap:.14em}
+.ans{background:var(--cr);color:var(--ink);border-radius:.22em;width:1.75em;height:1.4em;display:flex;align-items:center;justify-content:center;font-size:1.1em;cursor:pointer}
+.multi .ans{width:1.5em;height:1.25em;font-size:1em;opacity:.62}.multi .ans.now{opacity:1;box-shadow:0 0 0 .09em var(--mu)}
+.long .ans{width:2.9em}
+.ans.ok{background:var(--mu);opacity:1!important;box-shadow:none!important}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.12;font-size:.86em}.fr>i{font-style:normal;padding:0 .14em}.fr::before{content:"";order:1;align-self:stretch;height:.09em;margin:.07em 0;background:currentColor;border-radius:1em}.fr>:last-child{order:2}
+#keys{flex:5;min-height:0;display:grid;grid-template:repeat(4,1fr)/repeat(12,1fr);gap:15px 10px}
+.k{--sh:var(--keyd);background:var(--cr);color:var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--sh);font-family:var(--num);font-size:calc(var(--u)*.15);display:flex;align-items:center;justify-content:center;min-height:0;grid-column:span 4}
+.k.f{background:var(--key);color:var(--cr);font-family:var(--sans);font-size:calc(var(--u)*.068)}
+#keys.dec .k:nth-child(n+10){grid-column:span 3}#keys:not(.dec) [data-k="."]{display:none}
+.row2{flex:0 0 13%;min-height:62px;margin-top:22px;display:flex;gap:10px}
+#atk{flex:1;min-height:0;font-size:calc(var(--u)*.1);padding:0}
+#flee{flex:0 0 27%;border-radius:20px;border:4px solid var(--key);font-size:calc(var(--u)*.058)}
+#fight.lock #keys,#fight.lock .row2{pointer-events:none}
+#rest{justify-content:center;gap:24px}#rest h2{font-size:32px}
+.line{min-height:72px;border-radius:20px;border:4px solid var(--cr);font-size:25px;font-weight:800}
+@media(orientation:landscape){.two2{flex-direction:column;gap:.08em!important}}
+@media(orientation:portrait){
+ .side{left:0;top:auto;width:100%;height:var(--ph);--u:min(76vw,46vh);transform:translateY(105%);padding-top:14px}
+ #q{font-size:calc(var(--u)*.135)}
+}
+@media(prefers-reduced-motion:reduce){.side,#hud{transition:none}}
+#fps{position:absolute;right:8px;top:4px;font:12px monospace;color:#000}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" class="off">
+  <button id="pause" aria-label="ひとやすみ"><i></i><i></i></button><button id="wearb" class="hb">きがえ</button><button id="dexb" class="hb">ずかん</button>
+  <div id="coins" aria-label="コイン"><i class="ci"></i><span id="cn">0</span></div>
+  <div id="goal"><span id="arw"><svg viewBox="-12 -12 24 24"><path d="M0,-11L9,8L0,3L-9,8Z" fill="#fff8e8"/></svg></span><span id="gt"></span></div>
+  <div id="stick"><div id="nub"></div></div>
+  <div class="tip" id="tipL">ここで あるく</div><div class="tip" id="tipR">なぞって みまわす</div>
+  <button id="jump">ジャンプ</button>
+</div>
+<div id="tag" hidden><span id="tn"></span><div id="pips"></div></div>
+<div id="bub" hidden></div><div id="pop"></div><div id="plus"><i class="ci"></i><b></b></div>
+<section id="fight" class="side">
+  <div id="q"><span id="qt" aria-live="polite"></span></div>
+  <div id="keys"></div>
+  <div class="row2"><button id="flee">もどる</button><button id="atk" class="big">こうげき！</button></div>
+</section>
+<section id="rest" class="side">
+  <h2>ひとやすみ</h2><button class="big" id="resume">つづける</button><button class="line" id="snd"></button><button class="line" id="quit">ひとを かえる</button>
+</section>
+<section id="wear" class="side">
+  <div class="hd"><h2>きがえ</h2><span><i class="ci"></i><b id="wc"></b></span></div><div id="tabs"></div><div id="goods"></div>
+  <div class="ft"><button class="line" id="wearx">とじる</button><button class="big" id="buy"></button></div>
+</section>
+<section id="dex" class="side">
+  <div class="hd"><h2>モンスターずかん</h2><span id="dn"></span></div><div id="dl"></div><div id="di"></div>
+  <div class="ft"><button class="line" id="dexx">とじる</button></div>
+</section>
+<section id="who"><h1>さんすうワールド</h1><div id="cards"></div></section>
+<script type="module" src="game.js"></script>
+<script>
+/* ネットなしでも遊べるように保存する（https のとき。Mac の 8800・8801 では使わず、直した版がすぐ出る） */
+if('serviceWorker' in navigator&&isSecureContext&&location.port!=='8800'){
+  const sw=navigator.serviceWorker;let reg,mine=false;
+  // 新しい版への入れ替えは「だれが あそぶ」の画面で、開いたとき・はなれたときだけ
+  const swap=()=>{if(reg&&reg.waiting&&!document.getElementById('who').hidden){mine=true;reg.waiting.postMessage('swap')}};
+  sw.addEventListener('controllerchange',()=>{if(mine&&!document.getElementById('who').hidden)location.reload()});
+  sw.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r;swap()}).catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{swap();if(!document.hidden&&reg)reg.update().catch(()=>{})});
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+}
+</script>
+</body>
+</html>
