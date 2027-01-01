@@ -265,14 +265,13 @@ function meet(m){
   const b=B;setTimeout(()=>{if(B!==b)return;$('tag').hidden=false;nextQ();lock(false)},m.rare?1700:620);if(m.rare){say(m.name+'が あらわれた！');burst(m.x,H(m.x,m.z)+1.6,m.z,40,8,RC[m.rare])}
 }
 const pips=()=>{$('pips').innerHTML=Array.from({length:B.m.boss?BOSSHP:HP},(_,i)=>`<i class="${i<B.hp?'y':''}"></i>`).join('')};
-/* もりだけ：指で きる・くっつける問題を まぜる。同じ遊び方は 続けて出さない */
-function handQ(){
-  const last=S.tl,b=B,m=b.m,t=last!=='num'&&b.hp===1&&(m.boss||Math.random()<te.LAST)&&named(m.k,S.log,m.boss)?'num':te.turn(last);S.tl=t;b.te=t!=='num';$('fight').classList.toggle('in',!b.te);if(!b.te)return false;
-  b.n++;b.q=null;bubble(null);save();m.hid=1;burst(m.x,H(m.x,m.z)+1.2,m.z,18,5);
-  te.start(te.make(t,S.g),()=>{pj.set(m.x,H(m.x,m.z)+m.o.userData.h*.5,m.z).project(cam);return[(pj.x+1)/2*VW,(1-pj.y)/2*VH]},!S.tn[t],async()=>{if(B!==b)return;S.tn[t]=1;S.coin+=COIN;save();m.hid=0;lock(true);
-    const u=P.o.userData;u.atk=true;tween(220,q=>u.ar.rotation.x=-2.8*Math.sin(q*Math.PI)).then(()=>u.atk=false);if(await strike(b,Math.random()<SPECIAL||m.rare&&b.hp===1))lock(false)});
-  return true}
-function nextQ(){ if(place.id==='add'){if(handQ())return}else $('fight').classList.add('in');
+/* もりだけ：ブロックの 場面。答えが合ったあと（help は 答える前の ヒント）に、計算の とちゅうを 見せる */
+const wood=()=>place.id==='add';
+function blocks(b,help){
+  const m=b.m,t=te.plan(b.k).t;lock(true);b.te=true;bubble(null);$('fight').classList.remove('in');m.hid=1;burst(m.x,H(m.x,m.z)+1.2,m.z,18,5);
+  return new Promise(r=>{const end=()=>{if(B!==b)return;S.tn[t]=1;m.hid=0;if(help){b.te=false;$('fight').classList.add('in');const n=te.note(b.k);if(n)bubble(n,n[2]);else hint();lock(false)}r()};
+    te.start(b.k,{help,first:!S.tn[t],done:end,back:help?()=>{te.stop();end()}:leave,from:()=>{pj.set(m.x,H(m.x,m.z)+m.o.userData.h*.5,m.z).project(cam);return[(pj.x+1)/2*VW,(1-pj.y)/2*VH]}})})}
+function nextQ(){ B.te=false;$('fight').classList.add('in');
   // まちがえた問題は3問あとに もう一度。とどめの 名前の問題は、さいきん出していないときだけ
   let k;const fact=B.m.k,log=S.log;
   if(B.hp===1&&named(fact,log,B.m.boss))k=fact;
@@ -303,7 +302,7 @@ function miss(){if(B.helped)return;B.helped=true;B.old.delete(B.k);S.weak[B.k]=2
 function press(k){
   if(!B||B.lock||!B.q)return;
   if(k==='del'){if(!B.inp[B.f]&&B.f)B.f--;B.inp[B.f]=B.inp[B.f].slice(0,-1);sfx.key();ansView()}
-  else if(k==='hint'){sfx.key();miss();hint()}
+  else if(k==='hint'){sfx.key();miss();if(wood())blocks(B,true);else hint()}
   else if(k==='atk')attack();
   else if(k==='.'){const v=B.inp[B.f];if(!B.q.dec||v.includes('.')||v.length>3)return;B.inp[B.f]=(v||'0')+k;sfx.key();ansView()}
   else if(B.inp[B.f].length<(B.q.len||2)&&!(B.inp[B.f]===''&&k==='0'&&!B.q.dec)){B.inp[B.f]=(B.inp[B.f]==='0'?'':B.inp[B.f])+k;sfx.key();ansView()}
@@ -318,10 +317,10 @@ async function attack(){
   lock(true);
   if(!p.ok(b.inp)){sfx.miss();b.tries++;miss();
     await an($('qt'),[0,-9,9,-6,6,0].map(v=>({transform:`translateX(${v}px)`})),{duration:320});if(B!==b)return;clearAns();ansView();
-    if(b.tries===1)hint('おしい！');else bubble([p.say+' だよ',`${p.ans}を いれて こうげき！`],hintOf(b.k)[2]);return lock(false)}
+    if(b.tries===1&&wood())return blocks(b,true);if(b.tries===1)hint('おしい！');else bubble([p.say+' だよ',`${p.ans}を いれて こうげき！`],hintOf(b.k)[2]);return lock(false)}
   boxes().forEach(x=>x.className='ans ok');bubble(null);
   let beat=false;if(!b.helped&&S.weak[b.k]){S.weak[b.k]--;if(!S.weak[b.k]){delete S.weak[b.k];beat=true}b.old.delete(b.k)}
-  S.coin+=COIN;save();arm();const sp=Math.random()<SPECIAL||m.rare&&b.hp===1; // すごい こうげき：大きく光るだけで、つよさは同じ
+  S.coin+=COIN;save();if(wood()){await blocks(b,false);if(B!==b)return}arm();const sp=Math.random()<SPECIAL||m.rare&&b.hp===1; // すごい こうげき：大きく光るだけで、つよさは同じ
 
   const u=P.o.userData;u.atk=true;P.sq=-.2;sfx.fly();
   await tween(200,q=>{u.ar.rotation.x=-2.8*q});if(B!==b)return;
@@ -331,7 +330,7 @@ async function attack(){
   shot.visible=false;u.pc.visible=true;u.atk=false;if(B!==b)return;
   if(await strike(b,sp,beat))lock(false)}
 /* こうげきが 当たったあと。まだ つづくときは つぎの問題を出して true */
-async function strike(b,sp,beat){const m=b.m,y1=H(m.x,m.z)+m.o.userData.h*.5;if(sp&&b.te){sfx.rare();say('すごい こうげき！')}
+async function strike(b,sp,beat){const m=b.m,y1=H(m.x,m.z)+m.o.userData.h*.5;
   b.hp--;pips();sfx.hit();m.hurt=1;burst(m.x-b.fx*.6,y1,m.z-b.fz*.6,sp?70:b.hp?16:30,sp?10:b.hp?5:7,sp?RC[2]:undefined);coinPop(COIN,m);if(beat)say('にがてを こえた！');
   if(b.hp){await wait(beat?900:sp?800:460);if(B!==b)return;nextQ();return true}
   sfx.down();$('fight').classList.remove('in');$('tag').hidden=true;await wait(250);
